@@ -1,0 +1,327 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Minimal Home Assistant Power",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/switches": {
+      "get": {
+        "operationId": "listPrinterSwitches",
+        "summary": "Discover Home Assistant switches",
+        "description": "Return visible printers and switch assignments to a Connect Local administrator. A connection problem leaves existing mappings available to clear.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "switches": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "printers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "entity",
+                          "revision"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "model": {
+                            "type": "string"
+                          },
+                          "retired": {
+                            "type": "boolean"
+                          },
+                          "entity": {
+                            "type": "string"
+                          },
+                          "revision": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "switches",
+                    "problem",
+                    "printers"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
+          "502": {
+            "description": "Home Assistant request failed"
+          },
+          "503": {
+            "description": "Connect Local unavailable"
+          }
+        }
+      }
+    },
+    "/mappings/{id}": {
+      "put": {
+        "operationId": "mapPrinterSwitch",
+        "summary": "Assign or clear a switch",
+        "description": "Supply the printer's revision from GET /switches, even when unassigned. An empty entity clears the assignment.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "entity": {
+                    "type": "string"
+                  },
+                  "revision": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "entity",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entity": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "entity",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
+          "404": {
+            "description": "Unknown printer"
+          },
+          "409": {
+            "description": "Stale mapping, duplicate switch or power-off blocked"
+          },
+          "502": {
+            "description": "Home Assistant request failed"
+          },
+          "503": {
+            "description": "Connect Local unavailable"
+          }
+        }
+      }
+    },
+    "/power": {
+      "get": {
+        "operationId": "listPrinterPower",
+        "summary": "Read assigned outlets",
+        "description": "Return switch states and any power-off restrictions, keyed by visible printer ID.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "on",
+                          "off",
+                          "unavailable"
+                        ]
+                      },
+                      "revision": {
+                        "type": "string"
+                      },
+                      "blocked": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "state",
+                      "revision"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
+          "502": {
+            "description": "Home Assistant request failed"
+          },
+          "503": {
+            "description": "Connect Local unavailable"
+          }
+        }
+      }
+    },
+    "/power/{id}": {
+      "post": {
+        "operationId": "setPrinterPower",
+        "summary": "Set printer power",
+        "description": "Use the assignment revision returned by GET /power. Requires operate permission. The server checks printer state, current job and nozzle temperatures before power-off.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      "on",
+                      "off"
+                    ]
+                  }
+                },
+                "required": [
+                  "revision",
+                  "target"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "on",
+                        "off",
+                        "unavailable"
+                      ]
+                    },
+                    "revision": {
+                      "type": "string"
+                    },
+                    "blocked": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "revision"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Insufficient permission"
+          },
+          "404": {
+            "description": "Unknown printer"
+          },
+          "409": {
+            "description": "Stale mapping, duplicate switch or power-off blocked"
+          },
+          "502": {
+            "description": "Home Assistant request failed"
+          },
+          "503": {
+            "description": "Connect Local unavailable"
+          }
+        }
+      }
+    }
+  }
+}

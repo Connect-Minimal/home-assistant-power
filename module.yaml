@@ -1,0 +1,58 @@
+name: minimal-home-assistant-power
+title: Minimal Home Assistant Power
+summary: Match printers to Home Assistant switches and control power from the printer card or page.
+codeowner: Connect Minimal
+kind: sink
+version: 0.1.0
+license: Apache-2.0
+contract_major: 1
+openapi: internal/power/openapi.json
+platforms:
+  - linux_amd64
+  - linux_arm64
+  - linux_arm
+  - darwin_amd64
+  - darwin_arm64
+  - windows_amd64
+  - windows_arm64
+require:
+  core: ">=0.1.0-beta.4"
+  core-device.list: "*"
+  core-device.get: "*"
+  core-device.jobs: "*"
+  core-access.check: "*"
+needs:
+  data: true
+  memory_mib: 32
+events:
+  power: power.changed
+  mappings: mappings.changed
+checks:
+  - operate
+  - configure_resource
+options:
+  - key: ha_url
+    type: url
+    summary: Base URL used by the Connect Local server. Use HTTPS where possible.
+  - key: ha_token
+    type: secret
+    default: ""
+    summary: Create a long-lived access token in your Home Assistant profile under Security. Save, reload the page and open Printer switches.
+egress:
+  - option: ha_url
+    ports: [8123, 443, 80]
+    why: Find switches in Home Assistant, read assigned switches and turn them on or off.
+    sends: Home Assistant access token and switch entity IDs. No printer IDs or print data.
+ui:
+  entry: ui/index.js
+  library: ">=0.1.0 <1.0.0"
+  contributes:
+    settings:
+      - id: switches
+        title: Printer switches
+    device_header:
+      - id: power
+        title: Power
+    device_row:
+      - id: power
+        title: Power
