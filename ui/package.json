@@ -1,0 +1,12 @@
+{
+  "name": "minimal-home-assistant-power-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "svelte": "5.57.2"
+  }
+}
