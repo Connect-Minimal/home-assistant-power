@@ -49,7 +49,7 @@ PCL beta.4 exposes the `device_row` and `device_header` slots outside the teleme
 
 One reader per browser session serves all mounted printer controls. PCL events trigger fresh authorized reads. A ten-second poll picks up changes made directly in HA. The last unmount stops the timer and subscription. Commands carry a target state and the revision the user saw. A stale revision, simultaneous command or reassignment in progress can’t redirect a command to another outlet. A failed command is never replayed by the extension.
 
-The browser bundle pins Svelte 5.57.2 to match the host runtime. Check the generated imports when upgrading. The build rejects imports missing from PCL beta.4’s Svelte import map.
+PCL beta.4 supplies the Svelte 5.57.2 runtime. It initializes DOM operations on mount, so the build removes the compiler’s separate `svelte/internal/init-operations` import and rejects any remaining Svelte imports missing from PCL’s import map. When upgrading the compiler, compare the generated components with those built by the host’s compiler.
 
 ## Verification
 

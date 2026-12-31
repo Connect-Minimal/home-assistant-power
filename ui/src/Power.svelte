@@ -28,7 +28,7 @@
     <div class="power" data-module={host.namespace}>
       <dt class="sr-only">{name}</dt>
       <dd>
-        <label for={switchId} title={hint} class:enabled={!pending && !reason}>
+        <label for={switchId} title={hint} class={{ enabled: !pending && !reason }}>
           <Badge variant="outline" size="md" class="power-badge">
             {#if pending}
               <Spinner size="sm" tone="primary" />

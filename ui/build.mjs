@@ -20,12 +20,15 @@ for (const [source, target] of [
     ? compile(code, { ...options, css: 'injected' })
     : compileModule(code, options);
   if (result.warnings.length) throw new Error(result.warnings.map((w) => w.message).join('\n'));
+  // PCL beta.4's Svelte 5.57.2 runtime initializes DOM operations on mount.
+  // Omit only the newer compiler's redundant side-effect import.
+  const js = result.js.code.replace(/^import 'svelte\/internal\/init-operations';\n/, '');
   // PCL beta.4 exposes a limited Svelte import map. A new compiler can
   // silently add runtime imports that would break every slot at load time.
-  for (const [, name] of result.js.code.matchAll(/import [^;]*?['"](svelte[^'"]*)['"]/g)) {
+  for (const [, name] of js.matchAll(/import [^;]*?['"](svelte[^'"]*)['"]/g)) {
     if (!['svelte', 'svelte/internal/client', 'svelte/internal/disclose-version'].includes(name)) {
       throw new Error('Unsupported PCL runtime import: ' + name);
     }
   }
-  await writeFile(new URL(target, out), result.js.code);
+  await writeFile(new URL(target, out), js);
 }
