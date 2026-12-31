@@ -7,6 +7,6 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "svelte": "5.57.2"
+    "svelte": "5.63.0"
   }
 }
