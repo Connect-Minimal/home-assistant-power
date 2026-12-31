@@ -1,6 +1,6 @@
 <img src="docs/brand/connect-minimal.svg" alt="Connect Minimal" width="212">
 
-# <img src="docs/brand/minimal-home-assistant-power.svg" alt="" width="30"> Minimal Home Assistant Power
+# <img src="docs/brand/icon.png" alt="" width="32" align="absmiddle"> Minimal Home Assistant Power
 
 Turn a printer’s smart plug on or off from **Prusa Connect Local**. The power control appears just left of the nozzle temperature on both the printer page and the card. Printers without a switch stay as they are.
 

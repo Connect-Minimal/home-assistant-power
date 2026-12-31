@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title">
+  <title id="title">Minimal Home Assistant Power</title>
+  <rect width="1280" height="640" fill="#202327"/>
+  <g transform="translate(780 104) scale(9)" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path stroke="#f1f3f5" stroke-width="4" d="M6 21 24 6l18 15M10 18v19a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V18"/>
+    <path stroke="#fa6831" stroke-width="3.8" d="M24 17v8m-6-3.5a7.5 7.5 0 1 0 12 0"/>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#f1f3f5">
+    <g transform="translate(86 94) scale(1.1)">
+      <path d="M13 6h-1a10 10 0 0 0 0 20h1M19 6h1a10 10 0 0 1 0 20h-1M11 16h10" transform="scale(1.5)" stroke="#fa6831" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <text x="62" y="35" font-size="32" letter-spacing="-0.8"><tspan font-weight="bold">Connect</tspan> Minimal</text>
+    </g>
+    <g font-size="80" font-weight="bold" letter-spacing="-2.5">
+      <text x="81" y="308">Home Assistant</text>
+      <text x="81" y="394">Power</text>
+    </g>
+    <text x="88" y="526" fill="#bdc0c4" font-size="35" letter-spacing="-0.6">for Prusa Connect Local</text>
+  </g>
+</svg>
